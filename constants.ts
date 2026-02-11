@@ -18,7 +18,7 @@ export const PERSONALITIES: Personality[] = [
     name: 'The Classic',
     description: 'Standard Bone Apple Tea. Misheard words that sound just right.',
     icon: '🍖',
-    promptModifier: 'Focus on common dictionary words that phonetically mimic the input. The result should be a classic "malapropism" that looks like a mistake but sounds identical when read aloud.',
+    promptModifier: 'Your goal is the quintessential "Bone Apple Tea". Use standard, common dictionary words to construct the phonetic equivalent. Do not stick to a theme. The result should look like a genuine mistake made by someone who has heard the phrase but has absolutely no idea how to spell it. It must sound IDENTICAL to the input when read aloud.',
     voiceName: 'Puck'
   },
   {
@@ -26,7 +26,7 @@ export const PERSONALITIES: Personality[] = [
     name: 'The Chef',
     description: 'Tries to make everything sound like a grocery list or menu item.',
     icon: '👨‍🍳',
-    promptModifier: 'Prioritize using food, cooking, dining, or grocery-related words in the output if possible, while maintaining strict phonetic accuracy.',
+    promptModifier: 'You are a culinary genius obsessed with food. Reconstruct the input text phonetically using ONLY words related to cooking, ingredients, dining, grocery items, or kitchenware. The result should sound like the original text but read like a shopping list or a restaurant menu description.',
     voiceName: 'Fenrir'
   },
   {
@@ -34,7 +34,7 @@ export const PERSONALITIES: Personality[] = [
     name: 'The Poet',
     description: 'Uses flowery, archaic, or sophisticated vocabulary.',
     icon: '📜',
-    promptModifier: 'Use sophisticated, archaic, flowery, or complex vocabulary to construct the phonetic equivalent. The result should look like bad poetry.',
+    promptModifier: 'You are a dramatic poet. Reconstruct the input text phonetically using flowery, archaic, overly sophisticated, or romantic vocabulary. The result should look like a line from a complex, pretentious poem that accidentally sounds exactly like the input text.',
     voiceName: 'Zephyr'
   },
   {
@@ -42,7 +42,7 @@ export const PERSONALITIES: Personality[] = [
     name: 'The Executive',
     description: 'Uses business jargon and corporate speak.',
     icon: '💼',
-    promptModifier: 'Try to incorporate business jargon, corporate buzzwords, or office terminology into the phonetic reconstruction.',
+    promptModifier: 'You are a corporate executive in a board meeting. Reconstruct the input text phonetically using business jargon, office terminology, and corporate buzzwords (e.g., synergy, leverage, deep dive, circle back). The result should look like a nonsensical business strategy memo.',
     voiceName: 'Charon'
   },
   {
@@ -50,7 +50,7 @@ export const PERSONALITIES: Personality[] = [
     name: 'Chaotic Evil',
     description: 'Completely nonsensical sentence structures.',
     icon: '🤪',
-    promptModifier: 'Make the resulting sentence structure as grammatically disjointed and nonsensical as possible, while keeping the sound perfect.',
+    promptModifier: 'You are an agent of pure chaos. Reconstruct the input text phonetically using the most random, disjointed, and grammatically incorrect sequence of words possible. Break syntax. Use verbs as nouns. The sentence structure should be broken and weird, yet the sound must remain perfect.',
     voiceName: 'Kore'
   },
   {
@@ -58,7 +58,7 @@ export const PERSONALITIES: Personality[] = [
     name: 'Meme Lord',
     description: 'Brainrot, internet slang, and viral culture.',
     icon: '🐸',
-    promptModifier: 'Heavily incorporate internet slang, leetspeak, brainrot terms (like "skibidi", "fanum tax", "rizz", "no cap"), and meme references into the phonetic reconstruction. The result should look like a shitpost but sound like the original text.',
+    promptModifier: 'You are terminally online. Reconstruct the input text phonetically using modern internet slang, gamer terms, Gen Z vocabulary (e.g., rizz, no cap, skibidi, fanum tax, yeet), and meme references. The result should look like a "brainrot" shitpost but sound like the original text.',
     voiceName: 'Puck'
   },
   {
@@ -66,7 +66,7 @@ export const PERSONALITIES: Personality[] = [
     name: 'Grandparent',
     description: 'Sweet, cozy, and slightly confused by modern times.',
     icon: '🧶',
-    promptModifier: 'Rephrase the text as if misheard by a well-meaning elderly person. Use old-fashioned, cozy, or slightly out-of-touch vocabulary. It should sound like a sweet misunderstanding using knitting, gardening, or hard candy metaphors where possible.',
+    promptModifier: 'You are a sweet, slightly confused elderly person. Reconstruct the input text phonetically using cozy, old-fashioned vocabulary (gardening, knitting, baking, hard candies, grandkinds). It should look like a sweet misunderstanding in a handwritten letter.',
     voiceName: 'Fenrir'
   },
   {
@@ -74,7 +74,7 @@ export const PERSONALITIES: Personality[] = [
     name: 'The Aristocrat',
     description: 'Overly polite, archaic, and faux-sophisticated.',
     icon: '🧐',
-    promptModifier: 'Use extremely formal, archaic, Victorian, or overly polite vocabulary to construct the phonetic equivalent. The result should look like a distinguished gentleman trying to say the phrase but getting it hilariously wrong with high-society words.',
+    promptModifier: 'You are a Victorian aristocrat or a Duke. Reconstruct the input text phonetically using extremely formal, high-society, and archaic English. The result should look like a polite inquiry or a declaration from the upper crust, even if the meaning is nonsense.',
     voiceName: 'Charon'
   },
 ];
