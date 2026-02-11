@@ -1,4 +1,4 @@
-import { GoogleGenAI, Type } from "@google/genai";
+import { GoogleGenAI, Type, Chat } from "@google/genai";
 import { ConversationTurn, Personality } from "../types";
 import { decodeAudioData, createWavBlob } from "../utils/audio";
 
@@ -97,6 +97,32 @@ export const generateBoneAppleTea = async (
     console.error("Gemini API Error:", error);
     throw new Error("Failed to generate the magic. The spirits are confused.");
   }
+};
+
+// Create a Chat Session for the Interactive Tab
+export const createChatSession = (personality: Personality): Chat => {
+  if (!API_KEY) throw new Error("API Key Missing");
+  const ai = new GoogleGenAI({ apiKey: API_KEY });
+
+  return ai.chats.create({
+    model: 'gemini-3-flash-preview',
+    config: {
+      systemInstruction: `
+        You are acting as the character: ${personality.name}.
+        Description: ${personality.description}
+        
+        Your Goal: Chat with the user. You are obsessed with malapropisms (mistaking words for similar sounding words).
+        Always interpret what the user says incorrectly if possible, or use malapropisms in your own speech.
+        
+        Personality specific instructions: ${personality.promptModifier}
+        
+        Keep your responses relatively short (1-3 sentences) and conversational.
+      `,
+      thinkingConfig: {
+        thinkingBudget: 1024, // Enable thinking for deeper character immersion
+      },
+    },
+  });
 };
 
 // Generate Single Speaker Audio for the Malapropism
