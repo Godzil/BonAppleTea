@@ -5,6 +5,8 @@ import { InputSection } from './components/InputSection';
 import { ResultDisplay } from './components/ResultDisplay';
 import { ConversationDisplay } from './components/ConversationDisplay';
 import { LoadingAnimation } from './components/LoadingAnimation';
+import { AboutModal } from './components/AboutModal';
+import { FireConfig } from './components/FireEffect';
 import { generateBoneAppleTea } from './services/geminiService';
 import { GenerationResult, PersonalityId } from './types';
 import { PERSONALITIES } from './constants';
@@ -18,6 +20,14 @@ const App: React.FC = () => {
   const [result, setResult] = useState<GenerationResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // Easter Egg States
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [fireConfig, setFireConfig] = useState<FireConfig>({
+    enabled: false,
+    wind: 0,
+    colorMode: 'classic'
+  });
 
   const handleGenerate = async () => {
     if (!inputText.trim()) return;
@@ -46,7 +56,9 @@ const App: React.FC = () => {
         transliteration: parsedData.transliteration,
         explanation: parsedData.explanation,
         monologue: parsedData.monologue,
-        conversation: parsedData.conversation
+        conversation: parsedData.conversation,
+        validScenario: parsedData.validScenario,
+        confusionScore: parsedData.confusionScore
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'An unexpected error occurred');
@@ -60,7 +72,10 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-20 transition-colors duration-200">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <Header />
+        <Header 
+          onOpenAbout={() => setIsAboutOpen(true)} 
+          fireConfig={fireConfig}
+        />
         
         <main className="space-y-8">
           <PersonalitySelector 
@@ -114,6 +129,13 @@ const App: React.FC = () => {
       <footer className="text-center mt-20 text-slate-400 dark:text-slate-500 text-sm">
         <p>Powered by Google Gemini</p>
       </footer>
+
+      <AboutModal 
+        isOpen={isAboutOpen} 
+        onClose={() => setIsAboutOpen(false)}
+        fireConfig={fireConfig}
+        setFireConfig={setFireConfig}
+      />
     </div>
   );
 };

@@ -78,3 +78,30 @@ export const PERSONALITIES: Personality[] = [
     voiceName: 'Charon'
   },
 ];
+
+export const IDIOMS = [
+  "A blessing in disguise",
+  "A dime a dozen",
+  "Beat around the bush",
+  "Better late than never",
+  "Bite the bullet",
+  "Break a leg",
+  "Call it a day",
+  "Cut corners",
+  "Get out of hand",
+  "Hit the sack",
+  "It's not rocket science",
+  "Let the cat out of the bag",
+  "Make a long story short",
+  "Miss the boat",
+  "No pain, no gain",
+  "On the ball",
+  "Pull someone's leg",
+  "Speak of the devil",
+  "The best of both worlds",
+  "Time flies when you're having fun",
+  "Under the weather",
+  "We'll cross that bridge when we come to it",
+  "Wrap your head around something",
+  "You can say that again"
+];

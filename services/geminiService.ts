@@ -62,6 +62,14 @@ export const generateBoneAppleTea = async (
               type: Type.STRING,
               description: "A very brief, humorous gloss of what the new phrase literally means."
             },
+            validScenario: {
+              type: Type.STRING,
+              description: "A humorous, specific description of a real-world situation where using this nonsense malapropism would actually make logical sense. Example: For 'Bone Apple Tea', scenario is 'Serving a hot beverage made from skeletal remains and fruit'."
+            },
+            confusionScore: {
+              type: Type.NUMBER,
+              description: "A integer score from 1 to 10 indicating how mentally confusing or chaotic the malapropism is.",
+            },
             monologue: {
               type: Type.STRING,
               description: "A short (1-2 sentences) first-person monologue from the selected personality explaining how they misheard the original text."

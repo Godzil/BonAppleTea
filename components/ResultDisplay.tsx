@@ -54,6 +54,27 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ result }) => {
     return await generateSingleSpeakerAudio(result.result, personality.voiceName);
   };
 
+  // Helper for Confusion Score
+  const getConfusionVisuals = (score: number = 5) => {
+      let color = 'bg-blue-500';
+      let text = 'Mildly Confusing';
+      let emoji = '🤨';
+
+      if (score >= 8) {
+          color = 'bg-red-500';
+          text = 'Brain Melting';
+          emoji = '🤯';
+      } else if (score >= 5) {
+          color = 'bg-orange-500';
+          text = 'Visibly Shaken';
+          emoji = '🥴';
+      }
+
+      return { color, text, emoji };
+  };
+
+  const confusion = getConfusionVisuals(result.confusionScore);
+
   return (
     <div className="space-y-6 animate-fade-in-up">
       {/* The Card Container that gets captured */}
@@ -65,11 +86,28 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ result }) => {
           <div className="absolute bottom-0 left-0 -mb-8 -ml-8 w-32 h-32 bg-orange-500 opacity-10 rounded-full blur-2xl"></div>
 
           <div className="relative z-10">
-            <div className="flex items-center gap-2 mb-6">
-              <span className="text-2xl">{personality?.icon}</span>
-              <span className="text-slate-400 text-sm font-medium uppercase tracking-widest">
-                {personality?.name} Output
-              </span>
+            <div className="flex justify-between items-start mb-6">
+                <div className="flex items-center gap-2">
+                    <span className="text-2xl">{personality?.icon}</span>
+                    <span className="text-slate-400 text-sm font-medium uppercase tracking-widest">
+                        {personality?.name} Output
+                    </span>
+                </div>
+                {/* Confusion Badge */}
+                {result.confusionScore && (
+                    <div className="flex flex-col items-end">
+                         <div className="flex items-center gap-1 bg-slate-800 rounded-full px-2 py-1 border border-slate-700">
+                             <span className="text-xs text-slate-400 font-bold uppercase">Confusion Lvl</span>
+                             <span className="text-sm">{confusion.emoji}</span>
+                         </div>
+                         <div className="w-24 h-1.5 bg-slate-800 rounded-full mt-1 overflow-hidden">
+                             <div 
+                                className={`h-full ${confusion.color} transition-all duration-1000`} 
+                                style={{ width: `${(result.confusionScore / 10) * 100}%` }}
+                             ></div>
+                         </div>
+                    </div>
+                )}
             </div>
 
             <div className="mb-8">
@@ -84,26 +122,38 @@ export const ResultDisplay: React.FC<ResultDisplayProps> = ({ result }) => {
             </div>
 
             <div className="flex flex-col items-start gap-6 pt-6 border-t border-slate-700">
-               <div className="w-full">
-                 <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Original Text</p>
-                 <p className="text-slate-300 font-medium italic text-lg">"{result.original}"</p>
+               <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Original Text</p>
+                    <p className="text-slate-300 font-medium italic text-lg">"{result.original}"</p>
+                  </div>
+                   {result.explanation && (
+                    <div>
+                    <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Literal Translation</p>
+                        <p className="text-slate-400 text-sm">
+                            {result.explanation}
+                        </p>
+                    </div>
+                )}
               </div>
 
-              {result.explanation && (
-                <div className="w-full">
-                   <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mb-1">Literal Meaning</p>
-                    <p className="text-slate-400 text-sm">
-                        {result.explanation}
-                    </p>
-                </div>
-               )}
                
+               {result.validScenario && (
+                 <div className="w-full bg-slate-800/80 p-4 rounded-lg border border-slate-700/50">
+                    <div className="flex items-center gap-2 mb-2">
+                        <span className="text-lg">💡</span>
+                        <p className="text-slate-300 text-xs font-bold uppercase tracking-wider">When to actually use this:</p>
+                    </div>
+                   <p className="text-slate-200 text-sm leading-relaxed">
+                     {result.validScenario}
+                   </p>
+                 </div>
+               )}
+
                {result.monologue && (
-                 <div className="w-full bg-slate-800/50 p-4 rounded-lg border border-slate-700 relative">
-                   <div className="absolute -top-3 left-4 bg-slate-900 px-2 text-xl">
-                     {personality?.icon}
-                   </div>
-                   <p className="text-orange-200/90 text-sm italic pt-2">
+                 <div className="w-full relative pl-4 border-l-2 border-orange-500/30">
+                   <p className="text-orange-200/60 text-xs font-bold uppercase mb-1">{personality?.name} says:</p>
+                   <p className="text-orange-100/90 text-sm italic">
                      "{result.monologue}"
                    </p>
                  </div>

@@ -37,4 +37,6 @@ export interface GenerationResult {
   explanation?: string;
   monologue?: string;
   conversation?: ConversationTurn[];
+  confusionScore?: number;
+  validScenario?: string;
 }

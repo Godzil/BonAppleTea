@@ -1,5 +1,5 @@
 import React from 'react';
-import { LANGUAGES } from '../constants';
+import { LANGUAGES, IDIOMS } from '../constants';
 
 interface InputSectionProps {
   inputText: string;
@@ -26,6 +26,11 @@ export const InputSection: React.FC<InputSectionProps> = ({
   onGenerate,
   isLoading
 }) => {
+  const handleRandomIdiom = () => {
+    const randomIndex = Math.floor(Math.random() * IDIOMS.length);
+    setInputText(IDIOMS[randomIndex]);
+  };
+
   return (
     <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 mb-8 transition-colors duration-200">
       <div className="flex flex-col sm:flex-row gap-4 mb-4">
@@ -99,9 +104,17 @@ export const InputSection: React.FC<InputSectionProps> = ({
       </div>
 
       <div className="relative">
-        <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
-          Text to transform
-        </label>
+        <div className="flex justify-between items-center mb-2">
+            <label className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            Text to transform
+            </label>
+            <button
+            onClick={handleRandomIdiom}
+            className="text-xs flex items-center gap-1 text-orange-600 dark:text-orange-400 hover:text-orange-700 dark:hover:text-orange-300 font-medium transition-colors"
+            >
+            <span className="text-base">🎲</span> Surprise Me
+            </button>
+        </div>
         <textarea
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
