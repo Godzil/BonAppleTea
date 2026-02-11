@@ -1,0 +1,5 @@
+{
+  "name": "Bone Apple Tea Generator",
+  "description": "A sophisticated malapropism generator that turns your text into phonetic masterpieces using Google Gemini.",
+  "requestFramePermissions": []
+}
